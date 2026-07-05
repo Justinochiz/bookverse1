@@ -5,7 +5,10 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "nodemon index.js",
-    "seed": "node scripts/seedProducts.js"
+    "seed": "node seeder/seedAll.js",
+    "seed:users": "node seeder/seedUsers.js",
+    "seed:orders": "node seeder/seedOrders.js",
+    "seed:db": "node seeder/seedDatabase.js"
   },
   "author": "",
   "license": "ISC",

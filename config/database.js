@@ -1,6 +1,15 @@
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
+const requiredVars = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME'];
+const missingVars = requiredVars.filter(name => process.env[name] === undefined);
+if (missingVars.length) {
+    throw new Error(
+        `Missing required DB env vars: ${missingVars.join(', ')}. ` +
+        'Create a .env file in the project root or set these values in your environment.'
+    );
+}
+
 const sequelize = new Sequelize(
     process.env.DB_NAME,
     process.env.DB_USER,
